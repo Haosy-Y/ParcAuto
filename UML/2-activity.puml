@@ -1,0 +1,15 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+start
+:Открыть форму добавления;
+repeat
+  :Ввести марку, модель, тип,\nгод выпуска и статус;
+  :Нажать «Сохранить»;
+  :Проверить данные;
+backward :Показать ошибку;
+repeat while (Есть ошибки?) is (да) not (нет)
+:Сохранить автомобиль;
+:Обновить список;
+stop
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+hide footbox
+actor "Пользователь" as User
+participant "Форма входа" as Form
+participant "Система" as System
+User -> Form : Ввести логин и пароль
+Form -> System : Проверить данные
+alt Данные верны
+  System --> Form : Роль пользователя
+  Form --> User : Открыть список с учётом роли
+else Данные неверны
+  System --> Form : Отказ во входе
+  Form --> User : Показать ошибку
+end
+@enduml

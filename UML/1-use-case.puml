@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+actor "Пользователь" as User
+actor "Администратор" as Admin
+Admin --|> User
+rectangle "Автопарк" {
+  usecase "Войти в систему" as Login
+  usecase "Просмотреть список автомобилей" as List
+  usecase "Найти и отфильтровать автомобили" as Search
+  usecase "Посмотреть статистику" as Stats
+  usecase "Добавить автомобиль" as Add
+  usecase "Изменить автомобиль" as Edit
+  usecase "Удалить автомобиль" as Delete
+}
+User -- Login
+User -- List
+User -- Search
+User -- Stats
+Admin -- Add
+Admin -- Edit
+Admin -- Delete
+@enduml
